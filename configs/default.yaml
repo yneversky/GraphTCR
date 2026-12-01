@@ -1,0 +1,68 @@
+seed: 42
+device: auto
+output_dir: outputs/default
+checkpoint_dir: checkpoints/default
+
+data:
+  path: data/graph.npz
+  normalize_features: true
+  make_undirected: true
+
+victim:
+  hidden_dim: 64
+  dropout: 0.5
+  lr: 0.01
+  weight_decay: 0.0005
+  epochs: 300
+  patience: 80
+
+anchor:
+  retain_views: 4
+  max_suspicious: 3
+  anchor_tau: 0.5
+  huber_delta: 1.0
+  lambda_z_influence: 0.5
+  lambda_margin_influence: 0.5
+  lambda_entropy: 1.0
+  lambda_consensus: 0.05
+  lambda_influence: 0.6
+  lambda_concentration: 0.2
+  xi_disp_w: 1.0
+  xi_entropy_w: 0.4
+  xi_influence_w: 0.2
+  xi_concentration_w: 0.2
+  cf_top_singletons: 12
+  cf_group_views: 8
+  cf_max_group_size: 3
+  semantic_views: 2
+  view_edge_drop: 0.03
+
+rectifier:
+  mlp_hidden: 96
+  stage1_epochs: 20
+  stage2_epochs: 15
+  train_nodes_per_epoch: 160
+  synthetic_budget: 2
+  lr: 0.001
+  weight_decay: 0.00001
+  grad_clip: 2.0
+  lambda_pred: 3.0
+  lambda_rep: 1.0
+  lambda_margin: 0.8
+  anchor_margin: 0.25
+  lambda_edge: 5.0
+  lambda_preserve: 1.7
+  lambda_sparse: 0.06
+  lambda_gate: 0.10
+  kappa: 0.02
+  tau_xi: 3.0
+  min_train_recovery_w: 0.0
+  identity_calib_prob: 0.0
+  identity_gate_weight: 0.5
+  identity_sparse_weight: 0.3
+
+attack:
+  budgets: [1, 2, 3]
+  eval_targets: 150
+  candidate_cap: 45
+  high_conf_pool_per_class: 300

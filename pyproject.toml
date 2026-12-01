@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphtcr"
+version = "0.1.0"
+description = "Dataset-agnostic reference implementation of GraphTCR."
+requires-python = ">=3.9"
+dependencies = ["torch>=2.0", "numpy>=1.23", "pandas>=1.5", "PyYAML>=6.0", "tqdm>=4.64"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["graphtcr*"]
